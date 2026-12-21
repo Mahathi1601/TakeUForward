@@ -16,8 +16,21 @@ public class TargetSum {
             System.out.println(0);
             return;
         }
-        System.out.println(countR(n-1,(total-target)/2,nums));
+        int s = (total-target)/2;
+        System.out.println(countR(n-1,s,nums));
+        int[][] dp = new int[n][s+1];
+        for(int i=0;i<n;i++){
+            Arrays.fill(dp[i],-1);
+        }
+        System.out.println(countM(n-1,s,nums,dp));
+        dp = new int[n][s+1];
+        System.out.println(countT(n-1,s,nums,n,dp));
+        System.out.println(countSO(n-1,s,nums,n));
     }
+
+    // Recursion
+    // Time Complexity - O(2^N)
+    // Space Complexity - O(N)
     public static int countR(int idx, int s, int[] arr){
         if(idx==0){
             if(s==0 && arr[0]==0) return 2;
