@@ -96,7 +96,9 @@ public class UnboundedKnapsack {
                 }
                 cur[w] = Math.max(take,notTake);
             }
-            prev = cur.clone();
+            int[] temp = prev;
+            prev = cur;
+            cur = temp;
         }
         return prev[W];
     }
